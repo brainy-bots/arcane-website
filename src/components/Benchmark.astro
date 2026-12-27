@@ -1,8 +1,8 @@
 ---
 const rows = [
-  { label: "8 clusters · 1,000 CCU", value: 1000, latency: "12.63 ms", pct: (1000 / 2750) * 100, signal: false },
-  { label: "8 clusters · 2,000 CCU", value: 2000, latency: "19.53 ms", pct: (2000 / 2750) * 100, signal: false },
-  { label: "8 clusters · 2,750 CCU", value: 2750, latency: "28.82 ms", pct: 100, signal: true },
+  { label: "8 servers · 1,000 players", value: 1000, latency: "12.63 ms", pct: (1000 / 2750) * 100, signal: false },
+  { label: "8 servers · 2,000 players", value: 2000, latency: "19.53 ms", pct: (2000 / 2750) * 100, signal: false },
+  { label: "8 servers · 2,750 players", value: 2750, latency: "28.82 ms", pct: 100, signal: true },
 ];
 ---
 
@@ -16,14 +16,14 @@ const rows = [
     <div class="grid md:grid-cols-12 gap-10 md:gap-16 items-start">
       <div class="md:col-span-4">
         <h3 class="text-3xl md:text-4xl font-medium tracking-tight leading-tight">
-          2,750 CCU at<br />
-          <span class="text-[color:var(--color-mute)]">0% errors,</span><br />
-          <span class="text-[color:var(--color-mute)]">28.82 ms mean.</span>
+          2,750 players,<br />
+          <span class="text-[color:var(--color-mute)]">0 errors,</span><br />
+          <span class="text-[color:var(--color-mute)]">28.82 ms on average.</span>
         </h3>
         <p class="label mt-8 leading-relaxed">
-          8 × c6in.4xlarge clusters (50 Gbps NIC).<br />
-          60 Hz tick rate. 1 KB per-entity payload.<br />
-          Full-mesh broadcast, no area-of-interest filtering — worst case for replication bandwidth.
+          8 × c6in.4xlarge on AWS.<br />
+          60 updates a second, 1 KB of data per player.<br />
+          Everyone receives everyone, the hardest case for the network.
         </p>
       </div>
 
@@ -47,15 +47,16 @@ const rows = [
 
         <div class="flex items-baseline justify-between pt-6 border-t border-[color:var(--color-rule)]">
           <span class="label">PASS CRITERIA</span>
-          <span class="label">err &lt; 5% · mean &lt; 50 ms · ceiling: 2,750 CCU at 28.82 ms</span>
+          <span class="label">errors under 5% · average under 50 ms</span>
         </div>
       </div>
     </div>
 
-    <div class="mt-16 md:mt-20">
-      <a href="https://github.com/brainy-bots/arcane-scaling-benchmarks" target="_blank" rel="noopener" class="btn">
-        REPRODUCE THIS RUN ↗
-      </a>
+    <div class="mt-16 md:mt-20 max-w-3xl">
+      <h3 class="text-xl md:text-2xl font-medium tracking-tight">What this test does and doesn't show</h3>
+      <p class="mt-4 text-sm md:text-base leading-relaxed text-[color:var(--color-mute)]">
+        The players were simulated and moved in a simple way, without full physics. Grouping by who plays together was switched off. The time is measured on the server, so the way to the player's home comes on top. At 3,000 players the network cards were full and the time jumped to 682 ms, so 2,750 was the last step that passed. It ran on the version of May 2026; a new test is being prepared.
+      </p>
     </div>
   </div>
 

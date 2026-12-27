@@ -1,28 +1,28 @@
 ---
 const features = [
   {
-    title: "Affinity clustering",
-    body: "Servers own groups of likely-interacting entities, not geographic regions. A learned model groups players by interaction probability — party, guild, proximity, combat history — so dense fights stay inside one cluster's authority with no cross-boundary authority transfers. Spatial proximity is one signal among many, not the partitioning rule.",
+    title: "Grouped by who plays together",
+    body: "Arcane watches which players interact and puts them on the same server. The map doesn't decide it, so a fight isn't cut in half because it happens at a border.",
   },
   {
-    title: "Physics at scale",
-    body: "Authoritative Rapier physics on native Rust nodes. Each cluster simulates its own entities — adding clusters adds physics capacity. Combat-grade hit registration, real projectile ballistics, destructible environments. At player counts a single Unreal or Unity dedicated server can't reach.",
+    title: "Changes while you play",
+    body: "Groups form and break up all the time. Arcane moves players to another server during the game, without a loading screen.",
   },
   {
-    title: "Heterogeneous node tiers",
-    body: "Pay for physics where it matters. Logic-only nodes for ambient NPCs, Rapier nodes for mid-tier combat, Unreal or Unity dedicated-server nodes for players. All coexist in one deployment — cost scales with simulation complexity, not uniformly across everything.",
+    title: "Physics on the server",
+    body: "Physics can run on the server, with Rapier or in Unreal, so everyone sees the same result.",
   },
   {
-    title: "SpacetimeDB persistence",
-    body: "Batch-persist to SpacetimeDB at 1 Hz regardless of player count. SpacetimeDB handles durable state and discrete game events; Arcane handles high-frequency position distribution. The database stays essentially idle even at 6,000 players.",
+    title: "Different servers in one world",
+    body: "Light servers in Rust, servers with physics, and Unreal servers can work together in the same game.",
+  },
+  {
+    title: "Saved state",
+    body: "Positions and game data can be saved to SpacetimeDB, apart from the fast updates between players.",
   },
   {
     title: "Unreal Engine plugin",
-    body: "Drop arcane-client-unreal into your Plugins/ folder. HTTP join, WebSocket upgrade, replicated entities out of the box. Engine-agnostic wire protocol — Unity and Godot clients speak the same protocol.",
-  },
-  {
-    title: "Open source, reproducible",
-    body: "MIT-licensed Rust library. Every benchmark number on this page — hardware, parameters, pass criteria — can be reproduced from a public repo. SpacetimeDB-only, 2-cluster, 4-cluster.",
+    body: "Joining, receiving other players and smooth movement on the client, and Arcane inside your Unreal server. Other engines come later.",
   },
 ];
 ---

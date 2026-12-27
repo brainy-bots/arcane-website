@@ -1,12 +1,12 @@
 # Arcane Engine — website
 
-Landing page for [Arcane](https://github.com/brainy-bots/arcane), a Rust multiplayer-backend library for real-time games at MMO scale. The site presents the product pillars, validated benchmark numbers, and how to get started.
+Landing page for Arcane, a multiplayer backend for large game worlds. It shows what Arcane does, the measured load test, and where development stands.
 
 Live at: https://brainy-bots.github.io/arcane-website
 
 ## Stack
 
-[Astro](https://astro.build) + Tailwind CSS. Single page (`src/pages/index.astro`) composed from section components in `src/components/` (Hero, Features, Benchmark, GetStarted, Team, Footer).
+[Astro](https://astro.build) + Tailwind CSS. Single page (`src/pages/index.astro`) composed from section components in `src/components/` (Hero, Features, Benchmark, Status, Team, Footer).
 
 ## Develop
 
@@ -19,5 +19,7 @@ npm run preview    # preview the production build
 
 ## Content rules
 
-- Benchmark numbers on the site must match the published, validated results in [arcane-scaling-benchmarks](https://github.com/brainy-bots/arcane-scaling-benchmarks) — update both together.
+- Only what works today is described as working. What is being built or missing goes into the Status section.
+- Only measured numbers, with the date and what the test leaves out.
+- No links to private repositories.
 - No infrastructure cost figures.
