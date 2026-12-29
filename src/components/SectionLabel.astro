@@ -1,0 +1,16 @@
+---
+import { sections, type SectionId } from "../data/sections";
+
+/** The small line above a numbered section, with an optional note at the right. */
+interface Props {
+  id: SectionId;
+  note?: string;
+}
+const { id, note } = Astro.props;
+const { number, name } = sections.find((s) => s.id === id)!;
+---
+
+<div class="section-label">
+  <h2>{number} / {name}</h2>
+  {note && <span class="section-note" aria-hidden="true">{note}</span>}
+</div>

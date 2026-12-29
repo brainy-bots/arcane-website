@@ -1,0 +1,22 @@
+---
+import { headline } from "../data/headline";
+
+/**
+ * The text of the hero. It stands on both sides, black on white and white on black,
+ * and the line shows one or the other. The copy is for the eyes only.
+ */
+interface Props {
+  copy?: boolean;
+}
+const { copy = false } = Astro.props;
+const Title = copy ? "p" : "h1";
+---
+
+<div class="hero-copy" aria-hidden={copy ? "true" : undefined}>
+  <p class="hero-kind">MULTIPLAYER BACKEND · IN DEVELOPMENT</p>
+  <Title class="hero-title">{headline}</Title>
+  <p class="hero-lead">
+    Arcane runs your multiplayer game on several servers at once. There is one map for everyone, without server borders or second copies.
+  </p>
+  <a class="button" href="#how" tabindex={copy ? -1 : undefined}>See how it works</a>
+</div>

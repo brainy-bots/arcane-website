@@ -2,10 +2,12 @@
 import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
 import Hero from "../components/Hero.astro";
+import Explained from "../components/Explained.astro";
 import Features from "../components/Features.astro";
-import Benchmark from "../components/Benchmark.astro";
 import Status from "../components/Status.astro";
+import Plans from "../components/Plans.astro";
 import Team from "../components/Team.astro";
+import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 ---
 
@@ -13,10 +15,16 @@ import Footer from "../components/Footer.astro";
   <Nav />
   <main>
     <Hero />
+    <Explained />
     <Features />
-    <Benchmark />
     <Status />
+    <Plans />
     <Team />
+    <section class="section ink section-contact">
+      <div class="wrap">
+        <Contact />
+      </div>
+    </section>
   </main>
   <Footer />
 </Base>

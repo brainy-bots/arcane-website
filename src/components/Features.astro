@@ -1,4 +1,6 @@
 ---
+import SectionLabel from "./SectionLabel.astro";
+
 const features = [
   {
     title: "Grouped by who plays together",
@@ -10,42 +12,38 @@ const features = [
   },
   {
     title: "Physics on the server",
-    body: "Physics can run on the server, with Rapier or in Unreal, so everyone sees the same result.",
+    body: "Physics can run on the server, so everyone sees the same result.",
   },
   {
     title: "Different servers in one world",
-    body: "Light servers in Rust, servers with physics, and Unreal servers can work together in the same game.",
+    body: "Light servers in Rust, servers with physics and full game servers can work together in the same game.",
   },
   {
-    title: "Saved state",
-    body: "Positions and game data can be saved to SpacetimeDB, apart from the fast updates between players.",
+    title: "Shared world state",
+    body: "All servers share one world, so players can see each other even when they are on different servers.",
   },
   {
-    title: "Unreal Engine plugin",
-    body: "Joining, receiving other players and smooth movement on the client, and Arcane inside your Unreal server. Other engines come later.",
+    title: "A plugin for your engine",
+    body: "Joining, receiving other players and smooth movement on the client, and Arcane inside your game server. It works with one engine today, and more come later.",
   },
 ];
 ---
 
-<section id="features" class="relative">
-  <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <div class="flex items-baseline justify-between mb-16 md:mb-24">
-      <h2 class="label m-0">§ 01 / FEATURES</h2>
-      <div class="label hidden md:block" aria-hidden="true">/ 06</div>
-    </div>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-[color:var(--color-rule)] border border-[color:var(--color-rule)]">
+<section id="features" class="section paper">
+  <div class="wrap">
+    <SectionLabel id="features" note={`/ ${String(features.length).padStart(2, "0")}`} />
+    <h3 class="title">You write the game. Not the servers.</h3>
+    <p class="lead">
+      You make the game. Which players share a server, and when they move to another one during the game, is Arcane's job.
+    </p>
+    <div class="columns">
       {features.map((f, i) => (
-        <div class="bg-[color:var(--color-bg)] p-8 md:p-10 min-h-[240px] flex flex-col">
-          <div class="label mb-6">{String(i + 1).padStart(2, "0")}</div>
-          <h3 class="text-xl md:text-2xl font-medium tracking-tight mb-3">{f.title}</h3>
-          <p class="text-[color:var(--color-mute)] text-sm md:text-base leading-relaxed mt-auto">
-            {f.body}
-          </p>
+        <div>
+          <span class="count">{String(i + 1).padStart(2, "0")}</span>
+          <h4>{f.title}</h4>
+          <p>{f.body}</p>
         </div>
       ))}
     </div>
   </div>
-
-  <div class="rule"></div>
 </section>

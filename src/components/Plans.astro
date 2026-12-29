@@ -1,0 +1,76 @@
+---
+import Frame from "./Frame.astro";
+import Pause from "./Pause.astro";
+import Split from "./Split.astro";
+
+const models = [
+  {
+    title: "Worlds that AI dreams live",
+    body: "The rules and the players stay real and shared. AI paints what each of them sees.",
+  },
+  {
+    title: "One world, any style",
+    body: "The same game in evening light, as an ink drawing or like a picture book. The model will paint it in the style you choose, and the game underneath stays the same.",
+  },
+  {
+    title: "No more polygon limits",
+    body: "Your game will only need simple shapes. The model will add the detail, so the polygon count will no longer decide how rich a world can look.",
+  },
+  {
+    title: "Worlds that keep going",
+    body: "A model will imagine what lies beyond the edge of the map, so there is always somewhere new to walk.",
+  },
+  {
+    title: "Prediction that learns your game",
+    body: "A model trained on how your own players behave, so grouping gets better the longer your game runs.",
+  },
+  {
+    title: "Servers that arrange themselves",
+    body: "A model will decide where every part of the world runs, so there is power where the players are and none is wasted where nobody is.",
+  },
+];
+---
+
+<section class="section paper">
+  <div class="wrap">
+    <h2 class="title title-large">Where we are going</h2>
+    <p class="plans-line">Multiplayer without compromises.</p>
+    <Frame values={[{ id: "vision-calculated", text: "46% calculated" }, { id: "vision-painted", text: "54% painted" }]}>
+      <Split id="vision" class="vision" start={46} label="Move the line between what the game calculates and what the model will paint">
+        <span slot="day" class="hero-name" id="vision-day">What the game calculates</span>
+        <span slot="night" class="hero-name" id="vision-night">What the model will paint</span>
+      </Split>
+    </Frame>
+    <div class="vision-bar">
+      <p>
+        <b>Plans, not built yet.</b>
+        <span class="note">An illustration drawn in your browser, not the output of a model.</span>
+      </p>
+      <span class="vision-style" id="vision-style-name" role="status">Evening light</span>
+      <button class="ghost" id="vision-style" type="button">New style</button>
+      <Pause />
+    </div>
+    <div class="columns columns-large plans">
+      {models.map((p) => (
+        <div>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </div>
+      ))}
+      <!-- Not a model, so it stands apart from the line above. -->
+      <div class="plans-apart">
+        <h3>Characters that think harder when it matters</h3>
+        <p>You choose which characters get more computing power, and when.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // The castle is the heaviest part of the page. It loads once the visitor is three screens away.
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    observer.disconnect();
+    import("../vision/vision");
+  }, { rootMargin: "300% 0px" }).observe(document.getElementById("vision")!);
+</script>

@@ -1,0 +1,53 @@
+---
+import { people } from "../data/team";
+---
+
+<div class="people">
+  {people.map((p) => (
+    <div class="person" data-timezone={p.timezone}>
+      <div class="person-head">
+        <img src={p.photo.src} width={p.photo.width} height={p.photo.height} alt={p.name} loading="lazy" decoding="async" />
+        <div>
+          <h4>{p.name}</h4>
+          <p class="person-field">{[p.title, p.field].filter(Boolean).join(", ")}</p>
+          <p><a class="person-mail" href={`mailto:${p.email}`}>{p.email}</a></p>
+        </div>
+      </div>
+      <p class="person-text">{p.text}</p>
+      <p class="note person-place">
+        <span>{p.location}</span>
+        <span>{p.coords}</span>
+        <span class="person-now">
+          <i class="person-dot" data-status-dot></i>
+          <span data-status-label>ONLINE</span>
+          <span data-local-time aria-hidden="true"></span>
+        </span>
+      </p>
+    </div>
+  ))}
+</div>
+
+<script>
+  // Who is awake, by the local time of each person: 07:00 to 23:00.
+  const ONLINE_START = 7;
+  const ONLINE_END = 23;
+
+  const update = (card: HTMLElement) => {
+    const time = new Intl.DateTimeFormat("en-US", {
+      timeZone: card.dataset.timezone,
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).format(new Date());
+    const hour = parseInt(time, 10);
+    const online = hour >= ONLINE_START && hour < ONLINE_END;
+    card.querySelector("[data-status-dot]")!.classList.toggle("is-away", !online);
+    card.querySelector("[data-status-label]")!.textContent = online ? "ONLINE" : "SLEEPING";
+    card.querySelector("[data-local-time]")!.textContent = `${time} LOCAL`;
+  };
+
+  const cards = document.querySelectorAll<HTMLElement>("[data-timezone]");
+  const updateAll = () => cards.forEach(update);
+  updateAll();
+  setInterval(updateAll, 60_000);
+</script>

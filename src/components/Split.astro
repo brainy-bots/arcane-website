@@ -1,0 +1,47 @@
+---
+/**
+ * Two canvases, one per side, and the line between them with its handle.
+ * What goes into the slots "day" and "night" is cut by the line as well.
+ */
+interface Props {
+  id: string;
+  class?: string;
+  /** Where the line starts, in percent of the width. */
+  start: number;
+  /** See Nav.astro. */
+  "data-under-nav"?: boolean;
+  /** What the line does, for screen readers. */
+  label?: string;
+}
+const {
+  id, class: className, start, "data-under-nav": underNav,
+  label = "Move the line between the servers and the dream",
+} = Astro.props;
+---
+
+<div class:list={["split", className]} id={id} data-under-nav={underNav} style={`--line: ${start / 100}`}>
+  <div class="split-side split-day">
+    <canvas data-split="day" aria-hidden="true"></canvas>
+    <slot name="day" />
+  </div>
+  <div class="split-side split-night">
+    <canvas data-split="night" aria-hidden="true"></canvas>
+    <slot name="night" />
+  </div>
+  <div class="split-cut" data-split="cut" aria-hidden="true"></div>
+  <button
+    type="button"
+    class="split-grip"
+    data-split="grip"
+    role="slider"
+    aria-label={label}
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow={start}
+  >
+    <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+      <path d="M8 1 2 7l6 6M18 1l6 6-6 6" />
+    </svg>
+  </button>
+  <slot />
+</div>
