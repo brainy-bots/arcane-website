@@ -1,13 +1,10 @@
 ---
+import Logo from "./Logo.astro";
+
 const year = new Date().getFullYear();
 ---
 
-<footer>
-  <div class="max-w-7xl mx-auto px-6 md:px-10 py-10 flex flex-wrap items-baseline justify-between gap-4">
-    <div class="flex items-center gap-3">
-      <span class="signal-dot"></span>
-      <span class="label">ARCANE · {year}</span>
-    </div>
-    <span class="label">IN DEVELOPMENT</span>
-  </div>
+<footer class="footer">
+  <span class="footer-name"><Logo part="mark" /> ARCANO VISURI · {year}</span>
+  <span>IN DEVELOPMENT</span>
 </footer>

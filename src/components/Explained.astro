@@ -1,0 +1,60 @@
+---
+import Frame from "./Frame.astro";
+import Pause from "./Pause.astro";
+
+/** What Arcane is about, each with something to look at or to try. */
+---
+
+<section class="section ink" id="how">
+  <div class="wrap pair">
+    <div>
+      <h2 class="title">It predicts who will meet next.</h2>
+      <p class="lead">
+        Arcane predicts which players are about to meet and tries to bring them onto the same server before it happens. When the prediction is wrong, players can still move to another server while they play.
+      </p>
+    </div>
+    <div>
+      <Frame values={[{ text: "14 players" }, { id: "meet-servers", text: "2 servers" }]}>
+        <canvas
+          class="stage stage-meet"
+          id="meet"
+          role="img"
+          aria-label="Animation: two groups of players walk towards each other and are joined on one server before they meet"
+        ></canvas>
+      </Frame>
+      <div class="stage-note stage-actions">
+        <p class="note">A simulation in your browser, not a measurement.</p>
+        <Pause />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section deep">
+  <div class="wrap pair">
+    <div>
+      <p class="badge">IN DEVELOPMENT</p>
+      <h2 class="title">Break the wall. It stays broken.</h2>
+      <p class="lead">
+        The hole is the same for everyone who is watching, and it is still there when the next player walks by. Stones that fall the same way for everyone are not finished yet.
+      </p>
+    </div>
+    <div>
+      <Frame values={[{ id: "wall-standing", text: "Standing" }, { id: "wall-fallen", text: "Fallen" }]}>
+        <canvas class="stage stage-wall" id="wall" role="button" tabindex="0" aria-label="A stone wall. Click it to break it."></canvas>
+      </Frame>
+      <div class="stage-note stage-actions">
+        <p class="note">
+          <b id="wall-hint" role="status">Click the wall.</b><br />
+          A simulation in your browser, not a measurement.
+        </p>
+        <button class="ghost" id="rebuild" type="button">Rebuild</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../demos/meet";
+  import "../demos/wall";
+</script>

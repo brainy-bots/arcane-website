@@ -1,0 +1,16 @@
+---
+/**
+ * Corner marks around a moving picture, with a line of live values above it. The values must be real:
+ * the script of the picture writes them. They are for the eyes only, so nothing may be said only here.
+ */
+interface Props {
+  /** Pairs of the id a script writes to (or none) and the text at the start. */
+  values: { id?: string; text: string }[];
+}
+const { values } = Astro.props;
+---
+
+<div class="readout" aria-hidden="true">
+  {values.map((v) => <span id={v.id}>{v.text}</span>)}
+</div>
+<div class="frame"><slot /></div>
