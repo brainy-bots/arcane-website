@@ -2,7 +2,7 @@
 
 Landing page for Arcane, a multiplayer backend for large game worlds. It shows what Arcane does and where development stands.
 
-Live at: https://brainy-bots.github.io/arcane-website
+Live at: https://arcanovisuri.ai
 
 ## Stack
 

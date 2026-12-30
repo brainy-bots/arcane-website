@@ -3,11 +3,11 @@
 /** The general address, used everywhere. */
 export const contact = {
   email: 'info@arcanovisuri.ai',
-  confirmed: false,
+  confirmed: true,
 };
 
 /** One for each person on the team page. */
 export const personal = {
-  martin: { email: 'martin@arcanovisuri.ai', confirmed: false },
-  cristian: { email: 'c7n@arcanovisuri.ai', confirmed: false },
+  martin: { email: 'martin@arcanovisuri.ai', confirmed: true },
+  cristian: { email: 'c7n@arcanovisuri.ai', confirmed: true },
 };
