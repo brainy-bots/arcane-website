@@ -17,6 +17,8 @@ const {
 } = Astro.props;
 const font = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Martian+Mono:wdth,wght@87.5,400&display=swap";
 const address = new URL(Astro.url.pathname, Astro.site);
+// Without it, social media shows the first photo on the page.
+const picture = new URL(`${home}share.png`, Astro.site);
 ---
 
 <!doctype html>
@@ -33,6 +35,12 @@ const address = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={heading} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={address} />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Arcano Visuri logo" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={`${home}favicon.svg`} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
